@@ -1,0 +1,93 @@
+# Configuration file for Time Series Analysis Project
+# This file contains all configurable parameters for the project
+
+data:
+  # Data source configuration
+  source: "synthetic"  # Options: "synthetic", "yfinance", "file"
+  yfinance_symbol: "MSFT"
+  start_date: "2020-01-01"
+  end_date: "2023-01-01"
+  resample_frequency: "M"  # Monthly resampling
+  
+  # Synthetic data parameters
+  synthetic:
+    length: 1000
+    trend_strength: 0.1
+    seasonal_period: 12
+    seasonal_strength: 0.5
+    noise_level: 0.1
+    anomaly_probability: 0.05
+
+models:
+  # Exponential Smoothing parameters
+  exponential_smoothing:
+    trend: "add"  # Options: "add", "mul", None
+    seasonal: None  # Options: "add", "mul", None
+    seasonal_periods: 12
+    
+  # ARIMA parameters
+  arima:
+    order: [1, 1, 1]  # (p, d, q)
+    seasonal_order: [1, 1, 1, 12]  # (P, D, Q, s)
+    
+  # Prophet parameters
+  prophet:
+    yearly_seasonality: true
+    weekly_seasonality: false
+    daily_seasonality: false
+    seasonality_mode: "additive"
+    
+  # LSTM parameters
+  lstm:
+    sequence_length: 60
+    hidden_size: 50
+    num_layers: 2
+    dropout: 0.2
+    epochs: 100
+    batch_size: 32
+    learning_rate: 0.001
+
+forecasting:
+  # Forecast parameters
+  forecast_steps: 12
+  confidence_intervals: [0.8, 0.95]
+  
+  # Cross-validation
+  cv_folds: 5
+  test_size: 0.2
+
+anomaly_detection:
+  # Isolation Forest parameters
+  isolation_forest:
+    contamination: 0.1
+    random_state: 42
+    
+  # Autoencoder parameters
+  autoencoder:
+    encoding_dim: 32
+    epochs: 100
+    batch_size: 32
+    learning_rate: 0.001
+
+visualization:
+  # Plot settings
+  figure_size: [12, 8]
+  style: "seaborn-v0_8"
+  color_palette: "husl"
+  
+  # Streamlit interface
+  streamlit:
+    page_title: "Time Series Analysis Dashboard"
+    page_icon: "📈"
+    layout: "wide"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/time_series_analysis.log"
+
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  logs_dir: "logs"
+  config_dir: "config"
